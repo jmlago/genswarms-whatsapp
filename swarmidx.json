@@ -1,0 +1,14 @@
+{
+  "registry": {
+    "scope": "jmlago"
+  },
+  "packages": [
+    {
+      "name": "genswarms-whatsapp",
+      "dir": ".",
+      "kind": "handler",
+      "description": "Reusable WhatsApp Cloud API transport and GenSwarms object handlers",
+      "module": "Genswarms.Whatsapp.Objects.Sender"
+    }
+  ]
+}

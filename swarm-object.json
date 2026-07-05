@@ -1,0 +1,4 @@
+{
+  "module": "Genswarms.Whatsapp.Objects.Sender",
+  "note": "Outbound-only for 0.1.x; an Objects.Ingress (Cloud API webhooks) lands when a host swarm needs inbound. Consumed as a mix dep."
+}
