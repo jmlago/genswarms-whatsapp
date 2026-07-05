@@ -39,7 +39,7 @@ defmodule Genswarms.Whatsapp.Objects.Sender do
   alias Genswarms.Whatsapp.{Client, Delivery}
 
   def init(config) do
-    token = to_string(Map.get(config, :access_token, ""))
+    token = resolve_token(config)
     phone_id = to_string(Map.get(config, :phone_id, ""))
 
     if token == "" or phone_id == "" do
@@ -110,6 +110,17 @@ defmodule Genswarms.Whatsapp.Objects.Sender do
     else
       log(state, :warning, "whatsapp: dropped message from untrusted source #{inspect(from)}")
       {:noreply, state}
+    end
+  end
+
+  # x-secret contract (design §14.2.1): prefer access_token_env — the config
+  # carries only the env var NAME, so the secret never appears in the swarm
+  # config, the overlay log, a snapshot, or any config-reading UI. The literal
+  # access_token key remains for tests/legacy hosts.
+  defp resolve_token(config) do
+    case to_string(Map.get(config, :access_token_env, "")) do
+      "" -> to_string(Map.get(config, :access_token, ""))
+      var -> to_string(System.get_env(var) || "")
     end
   end
 

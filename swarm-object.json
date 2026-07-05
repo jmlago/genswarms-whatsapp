@@ -1,4 +1,61 @@
 {
   "module": "Genswarms.Whatsapp.Objects.Sender",
-  "note": "Outbound-only for 0.1.x; an Objects.Ingress (Cloud API webhooks) lands when a host swarm needs inbound. Consumed as a mix dep."
+  "note": "Outbound-only for 0.x; an Objects.Ingress (Cloud API webhooks) lands when a host swarm needs inbound. Consumed as a mix dep.",
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "swarm_name": {
+        "type": "string",
+        "description": "Swarm this object logs/bumps under."
+      },
+      "name": {
+        "type": "string",
+        "description": "Object name in the topology (default: whatsapp)."
+      },
+      "phone_id": {
+        "type": "string",
+        "description": "Cloud API phone number id (path segment of /messages)."
+      },
+      "access_token_env": {
+        "type": "string",
+        "x-secret": true,
+        "default": "WHATSAPP_ACCESS_TOKEN",
+        "description": "NAME of the env var holding the Meta access token; resolved by the object at init, never stored in config."
+      },
+      "access_token": {
+        "type": "string",
+        "x-secret": true,
+        "description": "Literal token (tests/legacy only — prefer access_token_env)."
+      },
+      "templates": {
+        "type": "object",
+        "x-mutable": true,
+        "description": "Approved-template allowlist: name => language code. Empty => all template sends denied (fail-closed)."
+      },
+      "default_template": {
+        "type": "string",
+        "x-mutable": true,
+        "description": "Template used when send_template omits one; must be in templates."
+      },
+      "allowed_sources": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Topology nodes allowed to send actions (fail-closed allowlist)."
+      },
+      "api_base": {
+        "type": "string",
+        "default": "https://graph.facebook.com/v21.0",
+        "description": "Cloud API base URL."
+      },
+      "client": {
+        "type": "string",
+        "description": "Client adapter module (default Genswarms.Whatsapp.Client.Curl)."
+      },
+      "client_opts": {
+        "type": "array",
+        "description": "Extra adapter opts (e.g. curl_bin, fake pid in tests)."
+      }
+    },
+    "required": ["phone_id"]
+  }
 }
